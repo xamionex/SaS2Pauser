@@ -34,7 +34,7 @@ public class Plugin : BasePlugin
         PauseInMenu = Config.Bind("General", "PauseInMenu", true, "Pauses the game when the in-game menu is open.");
         PauseInSettings = Config.Bind("General", "PauseInSettings", true, "Pauses the game when you open the settings screen from the in-game menu.");
         PauseInAllMenus = Config.Bind("General", "PauseInAllMenus", false, "Pauses the game when any menu is open.");
-        PauseInMenuSubmenus = Config.Bind("General", "PauseInMenuSubmenus", false, "Pause in all sub-menus (Inventory, Skill Tree, Bestiary, etc.) after entering the game menu.");
+        PauseInMenuSubmenus = Config.Bind("General", "PauseInMenuSubmenus", true, "Pause in all sub-menus (Inventory, Skill Tree, Bestiary, etc.) after entering the game menu.");
         UnpauseWhenEquipping = Config.Bind("General", "UnpauseWhenEquipping", false, "Temporarily unpause the game for the frame when you equip an item, allowing the equip animation to play. If turned off, skip the animation instead");
         
         var modOptionsType = Type.GetType("SaS2ModOptions.SaS2ModOptions, amione.SaS2ModOptions");

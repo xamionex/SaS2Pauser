@@ -53,18 +53,17 @@ public static class PausePatch
             yield return main;
     }
 
+    private static bool IsSettingsLevel(LevelBase level)
+    {
+        if (level is LevelSettings or LevelSettingsList or LevelMidChoice)
+            return true;
+        var typeName = level.GetType().Name;
+        return typeName is "LevelFileBug" or "LevelBugReport" or "LevelReport";
+    }
+
     private static bool IsAnySettingsLevelActive(List<LevelBase> levelList)
     {
-        foreach (var level in levelList.Where(level => level.IsActive()))
-        {
-            if (level is LevelSettings or LevelSettingsList or LevelMidChoice)
-                return true;
-            var typeName = level.GetType().Name;
-            if (typeName is "LevelFileBug" or "LevelBugReport" or "LevelReport")
-                return true;
-        }
-
-        return false;
+        return levelList.Any(level => level.IsActive() && IsSettingsLevel(level));
     }
 
     public static bool IsPaused()
@@ -87,15 +86,25 @@ public static class PausePatch
                 if (level.screen?.uiFlag == null || !level.screen.uiFlag.Contains(9))
                     continue;
 
-                if (level is LevelGameMenu && Plugin.PauseInMenu.Value)
-                    return true;
-                if (Plugin.PauseInMenuSubmenus.Value)
-                    return true;
-                if (Plugin.PauseInAllMenus.Value)
+                // The pause menu is controlled only by PauseInMenu, matching SaS1.
+                if (level is LevelGameMenu)
+                {
+                    if (Plugin.PauseInMenu.Value || Plugin.PauseInAllMenus.Value)
+                        return true;
+                    continue;
+                }
+
+                // Settings screens are controlled only by PauseInSettings, matching SaS1.
+                if (IsSettingsLevel(level))
+                    continue;
+
+                if (Plugin.PauseInMenuSubmenus.Value || Plugin.PauseInAllMenus.Value)
                     return true;
             }
 
-            if (Plugin.PauseInSettings.Value && IsAnySettingsLevelActive(levelList)) return true;
+            if ((Plugin.PauseInSettings.Value || Plugin.PauseInAllMenus.Value) &&
+                IsAnySettingsLevelActive(levelList))
+                return true;
         }
 
         return false;
