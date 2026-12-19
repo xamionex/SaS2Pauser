@@ -76,6 +76,10 @@ public static class PausePatch
 
         foreach (var player in GetAllLocalPlayers())
         {
+            // Dialogs are not menu levels. Player.Update drives them, so they keep running while the world is paused.
+            if (Plugin.PauseInDialogs.Value && player is { active: true, dialog.active: true })
+                return true;
+
             if (player?.menu == null) continue;
             if (LevelListField?.GetValue(player.menu) is not List<LevelBase> levelList) continue;
 

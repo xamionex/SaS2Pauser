@@ -21,6 +21,7 @@ public class Plugin : BasePlugin
     internal static ConfigEntry<bool> PauseInAllMenus;
     internal static ConfigEntry<bool> PauseInMenuSubmenus;
     internal static ConfigEntry<bool> UnpauseWhenEquipping;
+    internal static ConfigEntry<bool> PauseInDialogs;
 
     // Counter of active menus that should keep the game paused.
 
@@ -36,6 +37,7 @@ public class Plugin : BasePlugin
         PauseInAllMenus = Config.Bind("General", "PauseInAllMenus", false, "Pauses the game when any menu is open.");
         PauseInMenuSubmenus = Config.Bind("General", "PauseInMenuSubmenus", true, "Pause in all sub-menus (Inventory, Skill Tree, Bestiary, etc.) after entering the game menu.");
         UnpauseWhenEquipping = Config.Bind("General", "UnpauseWhenEquipping", false, "Temporarily unpause the game for the frame when you equip an item, allowing the equip animation to play. If turned off, skip the animation instead");
+        PauseInDialogs = Config.Bind("General", "PauseInDialogs", false, "Pauses the game while an NPC dialog is open.");
         
         var modOptionsType = Type.GetType("SaS2ModOptions.SaS2ModOptions, amione.SaS2ModOptions");
         if (modOptionsType != null)
@@ -85,6 +87,7 @@ public class Plugin : BasePlugin
         SaS2ModOptions.SaS2ModOptions.RegisterConfig(PauseInMenuSubmenus, "Pauser", "Pause in Sub-menus", order += 1);
         SaS2ModOptions.SaS2ModOptions.RegisterConfig(PauseInAllMenus, "Pauser", "Pause in all menus", order += 1);
         SaS2ModOptions.SaS2ModOptions.RegisterConfig(UnpauseWhenEquipping, "Pauser", "Unpause while equipping (Off=skip animation)", order += 1);
+        SaS2ModOptions.SaS2ModOptions.RegisterConfig(PauseInDialogs, "Pauser", "Pause in Dialogs", order += 1);
     }
     // ReSharper restore RedundantAssignment
 

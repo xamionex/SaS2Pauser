@@ -9,6 +9,7 @@ Pauses the game when the in-game menu is open, configurable in-game using [Mod O
 - Pause in Sub-menus (on): pause in inventory tabs and other pause submenus.
 - Pause in all menus (off): pause in any menu.
 - Unpause while equipping (off): resume for one real-time second when equipping.
+- Pause in Dialogs (off): pause while an NPC dialog is open. Pause in all menus does not cover dialogs.
 
 The pause menu is controlled by Pause in Menu. Pause in Sub-menus controls the inventory tabs and
 the other pause submenus. Settings screens are controlled by Pause in Settings.
